@@ -8,7 +8,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- PapaParse for reliable CSV parsing -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
-  <!-- Google Fonts: Inter -->
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -42,7 +42,6 @@
   </script>
 
   <style>
-    /* Custom scrollbar for dropdown menus */
     .custom-scrollbar::-webkit-scrollbar {
       width: 6px;
     }
@@ -88,7 +87,6 @@
     
     <!-- Title Card -->
     <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-brand-900 text-white rounded-2xl p-6 sm:p-8 shadow-xl shadow-slate-900/10 mb-6 relative overflow-hidden">
-      <!-- Decorative vector circles -->
       <div class="absolute -right-8 -top-8 w-40 h-40 bg-teal-500/10 rounded-full blur-2xl pointer-events-none"></div>
       <div class="absolute right-12 -bottom-10 w-48 h-48 bg-brand-500/20 rounded-full blur-3xl pointer-events-none"></div>
 
@@ -101,12 +99,12 @@
           Maklum Balas Penerimaan Produk
         </h2>
         <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl">
-          Sila lengkapkan maklumat penerimaan produk Funway secara konsainan bersama bukti borang penerimaan bertandatangan untuk rekod kami.
+          Sila lengkapkan maklumat penerimaan produk Funway secara konsainan berserta tarikh jangkaan penerimaan dan bukti borang.
         </p>
       </div>
     </div>
 
-    <!-- Error/Notice Alert Box (Hidden by default) -->
+    <!-- Error/Notice Alert Box -->
     <div id="globalNotice" class="hidden mb-6 p-4 rounded-xl text-sm border flex items-start space-x-3 transition-all"></div>
 
     <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-8">
@@ -139,7 +137,6 @@
             <span id="koperasiCount" class="text-xs text-slate-400 font-medium">0 senarai</span>
           </div>
 
-          <!-- Trigger / Input Box -->
           <div class="relative">
             <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -156,7 +153,6 @@
               class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl pl-10 pr-10 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition duration-150"
             />
 
-            <!-- Clear & Arrow Buttons -->
             <div class="absolute inset-y-0 right-0 flex items-center pr-2 space-x-1">
               <button type="button" id="clearKoperasiBtn" class="hidden p-1 text-slate-400 hover:text-slate-600 rounded-full" title="Kosongkan pilihan">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
@@ -167,14 +163,10 @@
             </div>
           </div>
 
-          <!-- Hidden storage for selected value object -->
           <input type="hidden" id="selectedKoperasiValue" name="koperasi">
 
-          <!-- Dropdown options list -->
           <div id="koperasiDropdown" class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white border border-slate-200 rounded-xl shadow-2xl z-40 max-h-64 overflow-y-auto custom-scrollbar divide-y divide-slate-100">
-            <div id="koperasiOptionsList" class="py-1">
-              <!-- Rendered dynamically -->
-            </div>
+            <div id="koperasiOptionsList" class="py-1"></div>
           </div>
           <p class="mt-1.5 text-xs text-slate-500">Anda boleh taip kata kunci (cth: nama sekolah atau daerah) untuk mencari koperasi berkaitan.</p>
         </div>
@@ -208,13 +200,37 @@
           <p class="mt-1.5 text-xs text-slate-500">Maklumat negeri dikesan secara terus berpandukan pangkalan data Koperasi.</p>
         </div>
 
-        <!-- 4. FIELD: BORANG (Upload PDF / Image) -->
+        <!-- 4. FIELD: TARIKH JANGKAAN PENERIMAAN (NEW) -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="expectedDateInput" class="block text-sm font-semibold text-slate-800">
+              Tarikh Jangkaan Penerimaan <span class="text-rose-500">*</span>
+            </label>
+            <span id="minDateInfo" class="text-xs text-brand-600 font-medium">Sila pilih negeri dahulu</span>
+          </div>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+              </svg>
+            </div>
+            <input 
+              type="date" 
+              id="expectedDateInput" 
+              required
+              disabled
+              class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl pl-10 pr-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition duration-150 disabled:bg-slate-100 disabled:cursor-not-allowed"
+            />
+          </div>
+          <p id="dateRuleHint" class="mt-1.5 text-xs text-slate-500">Syarat: Minimum 4 hari bekerja (Kuala Lumpur / Selangor) atau 7 hari bekerja (Negeri Lain), tidak termasuk Hujung Minggu.</p>
+        </div>
+
+        <!-- 5. FIELD: BORANG (Upload PDF / Image) -->
         <div>
           <label class="block text-sm font-semibold text-slate-800 mb-1.5">
             Borang Penerimaan Bertandatangan <span class="text-rose-500">*</span>
           </label>
           
-          <!-- Drop Area -->
           <div 
             id="dropzone" 
             class="border-2 border-dashed border-slate-300 hover:border-brand-500 bg-slate-50/70 hover:bg-brand-50/30 rounded-2xl p-6 text-center cursor-pointer transition-all duration-200 group relative"
@@ -241,7 +257,6 @@
               </div>
             </div>
 
-            <!-- Uploaded File Preview Container -->
             <div id="filePreviewCard" class="hidden items-center justify-between p-3.5 bg-white rounded-xl border border-slate-200 shadow-sm relative z-20">
               <div class="flex items-center space-x-3 overflow-hidden">
                 <div id="fileTypeIcon" class="w-10 h-10 rounded-lg flex-shrink-0 flex items-center justify-center bg-teal-100 text-teal-700 font-bold text-xs uppercase">
@@ -264,13 +279,12 @@
               </button>
             </div>
           </div>
-          <!-- Image preview thumbnail if image -->
           <div id="imagePreviewBox" class="hidden mt-3 text-center">
             <img id="imageThumbnail" class="max-h-48 mx-auto rounded-xl border border-slate-200 shadow-sm object-contain" alt="Pratonton Borang">
           </div>
         </div>
 
-        <!-- 5. FIELD: CATATAN TAMBAHAN (Optional) -->
+        <!-- 6. FIELD: CATATAN TAMBAHAN (Optional) -->
         <div>
           <label for="catatan" class="block text-sm font-semibold text-slate-800 mb-1.5">
             Catatan Tambahan <span class="text-slate-400 font-normal">(Pilihan)</span>
@@ -278,7 +292,7 @@
           <textarea 
             id="catatan" 
             rows="2" 
-            placeholder="Masukkan sebarang catatan (cth: Mohon delivery pada dd:MMM)"
+            placeholder="Masukkan sebarang catatan tambahan..."
             class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500"
           ></textarea>
         </div>
@@ -347,6 +361,10 @@
           <span class="font-semibold text-teal-700" id="modalNegeri">-</span>
         </div>
         <div class="flex justify-between">
+          <span class="text-slate-400">Jangkaan Terima:</span>
+          <span class="font-semibold text-brand-700" id="modalExpectedDate">-</span>
+        </div>
+        <div class="flex justify-between">
           <span class="text-slate-400">Dokumen Lampiran:</span>
           <span class="font-semibold text-slate-800 truncate max-w-[180px]" id="modalDocName">-</span>
         </div>
@@ -391,20 +409,16 @@
   </footer>
 
   <script>
-    // Configuration constants
     const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ2HTj-IJgRNVn6K5t-qFY-hqPlGaG21b8IU_FmENmWky0P0oNQUKCk3LsgWKf0FTSAMKw3KSJflLi8/pub?gid=0&single=true&output=csv";
-    
-    // Google Apps Script Web App URL
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzQP_zxQiNUpbfh9oKTfhvBJbgU-ExwdvEuia1hPwK06QW_hGaUHEUpJ05mC95SfvIcUg/exec";
 
-    // In-memory data store
     let rawRecords = [];
     let uniqueNames = [];
     let koperasiList = [];
     let selectedKoperasi = null;
     let currentUploadedFile = null;
-    let lastSubmissionData = null; // Menyimpan data submission terkini untuk WhatsApp
-    // Fallback sample data in case internet is limited or Google Sheets CORS has momentary timeout
+    let lastSubmissionData = null;
+
     const FALLBACK_DATA = [
       { koperasi: "Koperasi SMK Seri Bintang Utara Kuala Lumpur Bhd", negeri: "Kuala Lumpur", nama: "Ahmad Farhan Bin Rosli" },
       { koperasi: "Koperasi SMK Sultan Ismail Johor Bahru Bhd", negeri: "Johor", nama: "Nurul Aini Binti Kassim" },
@@ -423,7 +437,6 @@
       { koperasi: "Koperasi SMK Labuan Wilayah Persekutuan Bhd", negeri: "W.P. Labuan", nama: "Mohd Hafizuddin Bin Ishak" }
     ];
 
-    // DOM Elements
     const syncBadge = document.getElementById('syncBadge');
     const syncText = document.getElementById('syncText');
     const namaSelect = document.getElementById('namaSelect');
@@ -437,6 +450,9 @@
     const selectedKoperasiValue = document.getElementById('selectedKoperasiValue');
     const negeriDisplay = document.getElementById('negeriDisplay');
     const negeriBadge = document.getElementById('negeriBadge');
+    const expectedDateInput = document.getElementById('expectedDateInput');
+    const minDateInfo = document.getElementById('minDateInfo');
+    const dateRuleHint = document.getElementById('dateRuleHint');
     const dropzone = document.getElementById('dropzone');
     const fileInput = document.getElementById('fileInput');
     const dropzonePrompt = document.getElementById('dropzonePrompt');
@@ -449,8 +465,75 @@
     const imageThumbnail = document.getElementById('imageThumbnail');
 
     /**
-     * Muat turun dataset Google Sheets CSV dan proses Column C, D, E
+     * Fungsi untuk menambah hari bekerja (mengelakkan Sabtu & Ahad)
      */
+    function addWorkingDays(startDate, daysToAdd) {
+      let currentDate = new Date(startDate.getTime());
+      let added = 0;
+      while (added < daysToAdd) {
+        currentDate.setDate(currentDate.getDate() + 1);
+        let dayOfWeek = currentDate.getDay(); // 0 = Ahad, 6 = Sabtu
+        if (dayOfWeek !== 0 && dayOfWeek !== 6) {
+          added++;
+        }
+      }
+      return currentDate;
+    }
+
+    function formatDateToYYYYMMDD(dateObj) {
+      const year = dateObj.getFullYear();
+      const month = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const day = String(dateObj.getDate().toString()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    }
+
+    /**
+     * Kemaskini had minimum tarikh jangkaan penerimaan berdasarkan negeri
+     */
+    function updateExpectedDateConstraints(negeri) {
+      if (!negeri) {
+        expectedDateInput.disabled = true;
+        expectedDateInput.value = '';
+        minDateInfo.textContent = 'Sila pilih negeri dahulu';
+        return;
+      }
+
+      const cleanNegeri = negeri.toLowerCase().trim();
+      // Semak sama ada negeri adalah Wilayah Persekutuan (Kuala Lumpur, Putrajaya, Labuan atau mengandungi 'wilayah persekutuan')
+      const isWilayahPersekutuan = cleanNegeri.includes('wilayah persekutuan') || 
+                                   cleanNegeri.includes('kuala lumpur') || 
+                                   cleanNegeri.includes('putrajaya') || 
+                                   cleanNegeri.includes('labuan');
+      
+      const workingDaysRequired = isWilayahPersekutuan ? 4 : 7;
+
+      const today = new Date();
+      const minAllowedDate = addWorkingDays(today, workingDaysRequired);
+      const minDateStr = formatDateToYYYYMMDD(minAllowedDate);
+
+      expectedDateInput.disabled = false;
+      expectedDateInput.min = minDateStr;
+      expectedDateInput.value = minDateStr; // Tetapkan default kepada tarikh minimum yang dibenarkan
+
+      minDateInfo.textContent = `Minimum ${workingDaysRequired} hari bekerja`;
+      dateRuleHint.textContent = isWilayahPersekutuan 
+        ? 'Wilayah Persekutuan: Syarat minimum 4 hari bekerja dari hari ini (tidak termasuk Sabtu & Ahad).'
+        : `Negeri ${negeri}: Syarat minimum 7 hari bekerja dari hari ini (tidak termasuk Sabtu & Ahad).`;
+    }
+
+    /**
+     * Semasa pengguna menukar tarikh secara manual, pastikan ia bukan hari cuti hujung minggu
+     */
+    expectedDateInput.addEventListener('change', (e) => {
+      const val = e.target.value;
+      if (!val) return;
+      const chosenDate = new Date(val);
+      const dayOfWeek = chosenDate.getDay();
+      if (dayOfWeek === 0 || dayOfWeek === 6) {
+        showToast('Tarikh yang dipilih adalah hujung minggu (Sabtu/Ahad). Sila pilih hari bekerja.', 'error');
+      }
+    });
+
     async function loadDataset() {
       updateSyncStatus('loading', 'Menyambung Data...');
       try {
@@ -480,16 +563,12 @@
     }
 
     function processCsvRows(rows) {
-      // Baris pertama (indeks 0) biasanya adalah tajuk lajur (Header)
       const dataRows = rows.slice(1);
       rawRecords = [];
       const nameSet = new Set();
       const kopMap = new Map();
 
       dataRows.forEach(row => {
-        // Column C: Koperasi (indeks 2)
-        // Column D: Negeri (indeks 3)
-        // Column E: Nama (indeks 4)
         const kop = (row[2] || '').trim();
         const neg = (row[3] || '').trim();
         const nm = (row[4] || '').trim();
@@ -506,7 +585,6 @@
 
       koperasiList = Array.from(kopMap.entries()).map(([koperasi, negeri]) => ({ koperasi, negeri }));
       koperasiList.sort((a, b) => a.koperasi.localeCompare(b.koperasi));
-
       uniqueNames = Array.from(nameSet).sort((a, b) => a.localeCompare(b));
 
       populateNamaDropdown(uniqueNames);
@@ -596,6 +674,9 @@
 
       clearKoperasiBtn.classList.remove('hidden');
       closeKoperasiDropdown();
+
+      // Kemaskini tarikh jangkaan penerimaan berdasarkan syarat negeri
+      updateExpectedDateConstraints(item.negeri);
     }
 
     function clearKoperasiSelection() {
@@ -606,6 +687,7 @@
       negeriBadge.textContent = 'Auto-isi';
       negeriBadge.className = 'inline-flex items-center text-xs font-medium px-2 py-0.5 rounded-md bg-slate-200 text-slate-600';
       clearKoperasiBtn.classList.add('hidden');
+      updateExpectedDateConstraints('');
     }
 
     function openKoperasiDropdown() {
@@ -619,7 +701,6 @@
       dropdownArrow.classList.remove('rotate-180');
     }
 
-    // Combobox Event Listeners
     koperasiInput.addEventListener('focus', () => {
       openKoperasiDropdown();
     });
@@ -629,6 +710,7 @@
       clearKoperasiBtn.classList.toggle('hidden', !e.target.value);
       selectedKoperasiValue.value = '';
       negeriDisplay.value = '';
+      updateExpectedDateConstraints('');
     });
 
     toggleKoperasiBtn.addEventListener('click', (e) => {
@@ -714,7 +796,6 @@
       resetFileUpload();
     });
 
-    // Drag and Drop
     ['dragenter', 'dragover'].forEach(name => {
       dropzone.addEventListener(name, (e) => {
         e.preventDefault();
@@ -735,9 +816,6 @@
       }
     });
 
-    /**
-     * Helper to convert File to Base64
-     */
     function fileToBase64(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -750,17 +828,14 @@
       });
     }
 
-    /**
-     * Submit Form Handler
-     */
     async function submitForm() {
       const nama = namaSelect.value;
       const koperasi = selectedKoperasiValue.value || koperasiInput.value;
       const negeri = negeriDisplay.value;
+      const expectedDate = expectedDateInput.value;
       const file = currentUploadedFile;
       const catatan = document.getElementById('catatan').value;
 
-      // Validation
       if (!nama) {
         showToast('Sila pilih Nama anda daripada senarai.', 'error');
         namaSelect.focus();
@@ -773,13 +848,18 @@
         return;
       }
 
+      if (!expectedDate) {
+        showToast('Sila pilih tarikh jangkaan penerimaan.', 'error');
+        expectedDateInput.focus();
+        return;
+      }
+
       if (!file) {
         showToast('Sila muat naik borang penerimaan (PDF/Gambar).', 'error');
         fileInput.focus();
         return;
       }
 
-      // Button loading state
       const submitBtn = document.getElementById('submitBtn');
       const originalText = submitBtn.innerHTML;
       submitBtn.disabled = true;
@@ -792,11 +872,9 @@
       `;
 
       try {
-        // Jana nombor rujukan transaksi terlebih dahulu supaya boleh disimpan ke Google Sheet
         const randomNum = Math.floor(1000 + Math.random() * 9000);
         const transId = `FNW-REC-${randomNum}`;
 
-        // Tukar fail kepada format Base64 untuk penghantaran Google Drive
         const base64Data = await fileToBase64(file);
 
         const payload = {
@@ -804,6 +882,7 @@
           nama: nama,
           koperasi: koperasi,
           negeri: negeri,
+          tarikhJangkaan: expectedDate,
           catatan: catatan,
           file: {
             name: file.name,
@@ -812,15 +891,13 @@
           }
         };
 
-        // Hantar maklumat ke Google Apps Script Web App
         await fetch(APPS_SCRIPT_URL, {
           method: 'POST',
-          mode: 'no-cors', // elak isu sekatan CORS dengan Google Script
+          mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
 
-        // Simpan data untuk dikongsi ke WhatsApp
         const now = new Date();
         const dateStr = now.toLocaleDateString('ms-MY', { day: '2-digit', month: '2-digit', year: 'numeric' });
         const timeStr = now.toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit' });
@@ -830,19 +907,19 @@
           nama: nama,
           koperasi: koperasi,
           negeri: negeri,
+          tarikhJangkaan: formatDateDisplay(expectedDate),
           docName: file.name,
           catatan: catatan || 'Tiada',
           tarikhMasa: `${dateStr} (${timeStr})`
         };
 
-        // Populate Modal Details
         document.getElementById('modalTransId').textContent = `#${transId}`;
         document.getElementById('modalNama').textContent = nama;
         document.getElementById('modalKoperasi').textContent = koperasi;
         document.getElementById('modalNegeri').textContent = negeri;
+        document.getElementById('modalExpectedDate').textContent = formatDateDisplay(expectedDate);
         document.getElementById('modalDocName').textContent = file.name;
 
-        // Display Modal
         const successModal = document.getElementById('successModal');
         successModal.classList.remove('hidden');
         document.body.classList.add('overflow-hidden');
@@ -862,7 +939,6 @@
       document.getElementById('successModal').classList.add('hidden');
       document.body.classList.remove('overflow-hidden');
       
-      // Reset form
       document.getElementById('consignmentForm').reset();
       clearKoperasiSelection();
       resetFileUpload();
@@ -875,7 +951,7 @@
     }
 
     /**
-     * Kongsi Maklum Balas Penerimaan ke WhatsApp
+     * Kongsi Maklum Balas ke WhatsApp mengikut format emel baharu yang diminta
      */
     function shareToWhatsApp() {
       if (!lastSubmissionData) {
@@ -884,29 +960,26 @@
       }
 
       const d = lastSubmissionData;
-      const message = 
-`*PENGESAHAN PENERIMAAN BORANG KONSAINAN FUNWAY*
-_Sistem Automasi KPNiaga_
+      // Mengambil tarikh hari ini untuk dipaparkan dalam format emel
+      const todayFormatted = new Date().toLocaleDateString('ms-MY', { day: '2-digit', month: '2-digit', year: 'numeric' });
 
-📌 *No Rujukan:* ${d.transId}
-👤 *Pegawai/Penerima:* ${d.nama}
-🏫 *Koperasi:* ${d.koperasi}
-📍 *Negeri:* ${d.negeri}
-🕒 *Tarikh & Masa:* ${d.tarikhMasa}
-📝 *Catatan:* ${d.catatan}
+      const emailText = 
+`Assalamualaikum.
+Adalah dimaklumkan bahawa kita telah menerima Borang Persetujuan daripada ${d.koperasi}. Borang ini telah diterima pada ${todayFormatted}. Mohon sediakan Delivery Order bagi tujuan penghantaran barang. Koperasi memohon untuk tempahan dihantar pada ${d.tarikhJangkaan}
 
-Borang penerimaan bertandatangan telah berjaya dimuat naik ke dalam sistem untuk penyediaan Delivery Order (DO). Terima kasih.`;
+Borang tersebut boleh di akses melalui pautan berikut:
+https://drive.google.com/file/d/1ZOVnqkW8-Hj6vPY7RATg-llyYztI1gmx/view?usp=drivesdk
 
-      const encodedMessage = encodeURIComponent(message);
+Rujuk pautan ini untuk maklumat lanjut: https://docs.google.com/spreadsheets/d/1y-i3_5xUTj-2iXI7Xvfp8FTYOQv1lm2Jo8NHZM2Z5zI/edit?gid=59355476#gid=59355476
+
+Sekian, terima kasih.`;
+
+      const encodedMessage = encodeURIComponent(emailText);
       const whatsappUrl = `https://api.whatsapp.com/send?text=${encodedMessage}`;
       
-      // Buka tetingkap atau aplikasi WhatsApp
       window.open(whatsappUrl, '_blank');
     }
 
-    /**
-     * Update Status Header Indicator
-     */
     function updateSyncStatus(status, text) {
       syncText.textContent = text;
       if (status === 'online') {
@@ -933,9 +1006,6 @@ Borang penerimaan bertandatangan telah berjaya dimuat naik ke dalam sistem untuk
       box.classList.remove('hidden');
     }
 
-    /**
-     * Non-intrusive Toast Alert
-     */
     let toastTimer = null;
     function showToast(message, type = 'info') {
       const toast = document.getElementById('toast');
@@ -996,12 +1066,10 @@ Borang penerimaan bertandatangan telah berjaya dimuat naik ke dalam sistem untuk
       return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     }
 
-    // Refresh button trigger
     document.getElementById('refreshDataBtn').addEventListener('click', () => {
       loadDataset();
     });
 
-    // Initialize application on window load
     window.addEventListener('DOMContentLoaded', () => {
       loadDataset();
     });
