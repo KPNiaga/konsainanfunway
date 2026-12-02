@@ -200,7 +200,7 @@
           <p class="mt-1.5 text-xs text-slate-500">Maklumat negeri dikesan secara terus berpandukan pangkalan data Koperasi.</p>
         </div>
 
-        <!-- 4. FIELD: TARIKH JANGKAAN PENERIMAAN (NEW) -->
+        <!-- 4. FIELD: TARIKH JANGKAAN PENERIMAAN -->
         <div>
           <div class="flex items-center justify-between mb-1.5">
             <label for="expectedDateInput" class="block text-sm font-semibold text-slate-800">
@@ -409,7 +409,7 @@
   </footer>
 
   <script>
-    const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ2HTj-IJgRNVn6K5t-qFY-hqPlGaG21b8IU_FmENmWky0P0oNQUKCk3LsgWKf0FTSAMKw3KSJflLi8/pub?gid=0&single=true&output=csv";
+    const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ2HTj-IJgRNVn6K5t-qFY-hqPlGaG21b8IU_FmENmWky0P0oNQUKCk3LsgWKf0FTSAMKw3KSJflLi8/pub?gid=440202249&single=true&output=csv";
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzQP_zxQiNUpbfh9oKTfhvBJbgU-ExwdvEuia1hPwK06QW_hGaUHEUpJ05mC95SfvIcUg/exec";
 
     let rawRecords = [];
@@ -499,7 +499,6 @@
       }
 
       const cleanNegeri = negeri.toLowerCase().trim();
-      // Semak sama ada negeri adalah Wilayah Persekutuan (Kuala Lumpur, Putrajaya, Labuan atau mengandungi 'wilayah persekutuan')
       const isWilayahPersekutuan = cleanNegeri.includes('wilayah persekutuan') || 
                                    cleanNegeri.includes('kuala lumpur') || 
                                    cleanNegeri.includes('putrajaya') || 
@@ -513,7 +512,7 @@
 
       expectedDateInput.disabled = false;
       expectedDateInput.min = minDateStr;
-      expectedDateInput.value = minDateStr; // Tetapkan default kepada tarikh minimum yang dibenarkan
+      expectedDateInput.value = minDateStr;
 
       minDateInfo.textContent = `Minimum ${workingDaysRequired} hari bekerja`;
       dateRuleHint.textContent = isWilayahPersekutuan 
@@ -521,9 +520,6 @@
         : `Negeri ${negeri}: Syarat minimum 7 hari bekerja dari hari ini (tidak termasuk Sabtu & Ahad).`;
     }
 
-    /**
-     * Semasa pengguna menukar tarikh secara manual, pastikan ia bukan hari cuti hujung minggu
-     */
     expectedDateInput.addEventListener('change', (e) => {
       const val = e.target.value;
       if (!val) return;
@@ -675,7 +671,6 @@
       clearKoperasiBtn.classList.remove('hidden');
       closeKoperasiDropdown();
 
-      // Kemaskini tarikh jangkaan penerimaan berdasarkan syarat negeri
       updateExpectedDateConstraints(item.negeri);
     }
 
@@ -960,7 +955,6 @@
       }
 
       const d = lastSubmissionData;
-      // Mengambil tarikh hari ini untuk dipaparkan dalam format emel
       const todayFormatted = new Date().toLocaleDateString('ms-MY', { day: '2-digit', month: '2-digit', year: 'numeric' });
 
       const emailText = 
